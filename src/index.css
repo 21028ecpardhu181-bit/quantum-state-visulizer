@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Quantum Bloch Visualizer Design System - Dark futuristic theme with neon accents
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark quantum background */
+    --background: 240 10% 3.9%;
+    --foreground: 210 40% 98%;
+
+    /* Card surfaces with subtle quantum glow */
+    --card: 240 10% 6%;
+    --card-foreground: 210 40% 98%;
+
+    /* Popovers and overlays */
+    --popover: 240 10% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Quantum primary - electric blue */
+    --primary: 195 100% 50%;
+    --primary-foreground: 240 10% 3.9%;
+    --primary-glow: 195 100% 70%;
+
+    /* Secondary - quantum purple */
+    --secondary: 270 50% 25%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted elements */
+    --muted: 240 5% 15%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent - neon cyan */
+    --accent: 180 100% 50%;
+    --accent-foreground: 240 10% 3.9%;
+    --accent-glow: 180 100% 70%;
+
+    /* Destructive - quantum red */
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Borders and inputs with subtle glow */
+    --border: 240 15% 20%;
+    --input: 240 10% 8%;
+    --ring: 195 100% 50%;
+
+    /* Quantum gradients */
+    --gradient-quantum: linear-gradient(135deg, hsl(195 100% 50% / 0.2), hsl(270 50% 40% / 0.2));
+    --gradient-sphere: linear-gradient(135deg, hsl(195 100% 50%), hsl(270 50% 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(240 10% 3.9%) 0%, hsl(270 50% 10%) 50%, hsl(195 100% 10%) 100%);
+
+    /* Quantum glows and effects */
+    --glow-primary: 0 0 20px hsl(195 100% 50% / 0.3);
+    --glow-accent: 0 0 20px hsl(180 100% 50% / 0.3);
+    --glow-sphere: 0 0 40px hsl(195 100% 50% / 0.2);
+
+    /* Animations */
+    --transition-quantum: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --spin-quantum: quantum-spin 20s linear infinite;
+
+    --radius: 0.8rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Dark mode uses the same quantum theme - always dark futuristic */
+  .dark {
+    /* Same quantum colors for consistency */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+    background-image: var(--gradient-hero);
+    background-attachment: fixed;
+  }
+
+  /* Quantum animations */
+  @keyframes quantum-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes quantum-pulse {
+    0%, 100% { 
+      box-shadow: 0 0 0 0 hsl(195 100% 50% / 0.4);
+      transform: scale(1);
+    }
+    50% { 
+      box-shadow: 0 0 0 20px hsl(195 100% 50% / 0);
+      transform: scale(1.02);
+    }
+  }
+
+  @keyframes quantum-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Quantum glow effects */
+  .quantum-glow {
+    box-shadow: var(--glow-primary);
+    animation: quantum-pulse 3s infinite;
+  }
+
+  .quantum-sphere-glow {
+    box-shadow: var(--glow-sphere);
+  }
+
+  .quantum-text-glow {
+    text-shadow: 0 0 10px hsl(195 100% 50% / 0.5);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary-glow));
+  }
+}
