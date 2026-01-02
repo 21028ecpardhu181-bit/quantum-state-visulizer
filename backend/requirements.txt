@@ -1,0 +1,25 @@
+# Core Qiskit packages - Latest for 2025 compatibility
+qiskit>=2.0.0
+qiskit-aer>=0.15.0
+qiskit-ibm-runtime>=0.30.0
+qiskit-ibm-provider>=0.11.0
+
+# Web framework
+flask>=2.3.0
+flask-cors>=4.0.0
+
+# Environment management
+python-dotenv>=1.0.0
+
+# Scientific computing
+numpy>=1.21.0
+scipy>=1.7.0
+
+# HTTP client for API calls
+requests>=2.28.0
+urllib3>=2.0.0
+
+# Visualization and utilities
+matplotlib>=3.5.0
+
+# Install with: pip install -r requirements.txt

@@ -1,132 +1,359 @@
-# Bloch Verse - Quantum Computing Visualization
+# Bloch Verse - Interactive 3D Quantum State Visualizer
 
-A modern, interactive quantum computing visualization application featuring 3D Bloch sphere simulations, quantum circuit building, and comprehensive quantum state analysis.
+A sophisticated quantum computing visualization platform that allows users to explore quantum states, quantum circuits, and quantum entanglement through interactive 3D visualizations and educational tools.
 
-## ✨ Features
+## 🚀 Project Overview
 
-### 🎯 Enhanced Bloch Sphere Visualization
-- **3D Interactive Bloch Spheres** with full coordinate axes (X, Y, Z)
-- **Real-time Quantum State Visualization** with drag-to-rotate and zoom
-- **High-Quality PNG Export** functionality for each Bloch sphere
-- **Professional Scientific Grid System** with latitude and longitude lines
+Bloch Verse is a comprehensive quantum computing educational platform that provides:
 
-### 🔬 Advanced Quantum Analysis
-- **Density Matrix Display** with formatted mathematical representation
-- **Superposition Measurement** showing quantum coherence levels
-- **Entanglement Analysis** for multi-qubit systems
-- **Bloch Vector Components** (X, Y, Z coordinates) with color coding
-- **Angular Information** (θ and φ angles) in degrees
-- **Purity Calculations** for quantum state characterization
+- **Interactive 3D Bloch Sphere Visualizations**: Real-time visualization of qubit states
+- **Quantum Circuit Builder**: Drag-and-drop interface for building quantum circuits
+- **State Vector Analysis**: Detailed analysis of quantum state properties
+- **Entanglement Visualization**: Advanced tools for understanding quantum entanglement
+- **Educational Tutorials**: Step-by-step quantum computing concepts
+- **IBM Quantum Integration**: Connect to real quantum computers
 
-### 🛠️ Quantum Circuit Builder
-- **Visual Drag & Drop Interface** for building quantum circuits
-- **Comprehensive Gate Library** including:
-  - Single-qubit gates: I, X, Y, Z, H, S, T, RX, RY, RZ
-  - Two-qubit gates: CNOT, CZ, SWAP
-- **Circuit Configuration** with adjustable qubit count (1-6 qubits)
-- **Code Editor** with JSON circuit definition
-- **Example Circuits** including Bell states, GHZ states, and more
+## ✨ Key Features
 
-### 🎨 Modern User Interface
-- **Clean, Professional Design** without distracting animations
-- **Responsive Layout** optimized for different screen sizes
-- **Intuitive Workflow** with logical component organization
-- **Real-time Simulation Results** with comprehensive quantum metrics
+### Core Functionality
+- **Interactive Bloch Sphere**: 3D visualization with drag-to-rotate controls
+- **Multi-qubit Support**: Visualize up to 3-qubit quantum systems
+- **Real-time State Updates**: See quantum states evolve as circuits are modified
+- **Advanced Visualizations**: Particle effects, quantum field backgrounds
+- **Responsive Design**: Works on desktop and mobile devices
 
-## 🚀 Getting Started
+### Educational Tools
+- **Step-by-step Execution**: Watch quantum circuits execute gate by gate
+- **State Vector Display**: View quantum states in multiple notations
+- **Probability Analysis**: Understand measurement probabilities
+- **Entanglement Metrics**: Calculate concurrence and von Neumann entropy
+
+## 🛠 Technologies Used
+
+### Frontend Framework
+- **React 18.3.1**: Modern React with hooks and concurrent features
+- **TypeScript 5.8.3**: Type-safe development
+- **Vite 5.4.19**: Fast build tool and development server
+
+### 3D Graphics & Visualization
+- **Three.js 0.160.1**: 3D graphics engine
+- **@react-three/fiber 8.18.0**: React renderer for Three.js
+- **@react-three/drei 9.122.0**: Useful helpers for React Three Fiber
+- **@react-three/postprocessing 3.0.4**: Post-processing effects
+
+### UI Components & Styling
+- **Tailwind CSS 3.4.17**: Utility-first CSS framework
+- **shadcn/ui**: Modern component library
+- **Framer Motion 10.18.0**: Animation library
+- **Lucide React 0.462.0**: Icon library
+
+### Quantum Computing Libraries
+- **Custom Quantum Simulation Engine**: Built-in matrix operations and gate implementations
+- **Complex Number Support**: Full quantum state representation
+- **Circuit Simulation**: Step-by-step quantum circuit execution
+
+### Development Tools
+- **ESLint 9.32.0**: Code linting
+- **TypeScript ESLint 8.38.0**: TypeScript-specific linting
+- **PostCSS 8.5.6**: CSS processing
+- **Autoprefixer 10.4.21**: CSS vendor prefixing
+
+## 📁 File Structure
+
+```
+bloch-verse-main/
+├── src/
+│   ├── components/          # React components
+│   │   ├── ui/             # Reusable UI components (shadcn/ui)
+│   │   ├── BlochSphere.tsx # Main 3D visualization component
+│   │   ├── CircuitBuilder.tsx # Quantum circuit builder
+│   │   ├── QuantumGate.tsx # Individual gate components
+│   │   └── ...             # Other feature components
+│   ├── utils/              # Quantum computing utilities
+│   │   ├── quantumSimulation.ts # Main simulation exports
+│   │   ├── gates.ts        # Quantum gate definitions
+│   │   ├── matrixOperations.ts # Linear algebra operations
+│   │   ├── densityMatrix.ts # Quantum state analysis
+│   │   ├── circuitOperations.ts # Circuit execution logic
+│   │   └── ...             # Additional utilities
+│   ├── contexts/           # React contexts
+│   │   └── IBMQuantumContext.tsx # IBM Quantum integration
+│   ├── hooks/              # Custom React hooks
+│   ├── pages/              # Page components
+│   ├── services/           # API services
+│   └── styles/             # Additional styles
+├── backend/                # Python/Node.js backend
+├── public/                 # Static assets
+└── package.json           # Dependencies and scripts
+```
+
+## 🔧 Code Architecture
+
+### HTML Structure
+- **Single Page Application**: Uses React Router for navigation
+- **Responsive Layout**: Mobile-first design with Tailwind CSS
+- **Semantic HTML**: Proper accessibility and SEO structure
+
+### CSS Organization
+- **Design System**: Comprehensive CSS custom properties for theming
+- **Dark Theme**: Futuristic dark theme with quantum-inspired colors
+- **Animation System**: Custom keyframe animations for quantum effects
+- **Utility Classes**: Consistent spacing, colors, and interactions
+
+### JavaScript Logic
+
+#### Quantum Simulation Engine
+The application includes a complete quantum simulation engine with:
+
+- **Gate Operations**: Pauli gates, Hadamard, rotation gates, controlled gates
+- **Matrix Operations**: Complex matrix multiplication, tensor products, traces
+- **State Evolution**: Time evolution of quantum states
+- **Entanglement Analysis**: Concurrence and entropy calculations
+
+#### Key Functions
+
+**Quantum Gates** (`utils/gates.ts`):
+```typescript
+// Pauli gates
+export const PAULI = {
+  I: [[1, 0], [0, 1]],
+  X: [[0, 1], [1, 0]],
+  Y: [[0, -1], [1, 0]],
+  Z: [[1, 0], [0, -1]]
+};
+
+// Rotation gates
+export const RX = (angle: number) => [
+  [Math.cos(angle / 2), -Math.sin(angle / 2)],
+  [Math.sin(angle / 2), Math.cos(angle / 2)]
+];
+```
+
+**Matrix Operations** (`utils/matrixOperations.ts`):
+```typescript
+// Matrix multiplication with safety checks
+export const matrixMultiply = (A: number[][], B: number[][]): number[][] => {
+  // Comprehensive error handling and NaN protection
+  // ... implementation
+};
+
+// Tensor product for multi-qubit operations
+export const tensorProduct = (A: number[][], B: number[][]): number[][];
+```
+
+**Circuit Simulation** (`utils/circuitOperations.ts`):
+```typescript
+// Apply quantum gates to states
+export const applyGate = (state: number[][], gate: QuantumGate, numQubits: number): number[][];
+
+// Full circuit simulation
+export const simulateCircuit = (circuit: QuantumCircuit, initialState?: number[][] | string);
+```
+
+## 📦 Dependencies
+
+### Core Dependencies
+- **React Ecosystem**: React, React DOM, React Router
+- **3D Graphics**: Three.js, React Three Fiber, React Three Drei
+- **State Management**: React Query for server state
+- **Forms**: React Hook Form with Zod validation
+- **Styling**: Tailwind CSS with custom design system
+
+### Development Dependencies
+- **Build Tools**: Vite, TypeScript, ESLint
+- **Code Quality**: TypeScript ESLint, Prettier configuration
+- **Development Server**: Hot reload and fast refresh
+
+## 🚀 Setup & Usage Instructions
 
 ### Prerequisites
-- Node.js (v16 or higher)
-- npm or yarn package manager
+- **Node.js 18+**: For running the development server
+- **npm or yarn**: Package manager
+- **Modern Browser**: Chrome, Firefox, Safari, or Edge (for 3D graphics)
 
 ### Installation
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/bloch-verse.git
-   cd bloch-verse
-   ```
+1. **Clone the repository**:
+```bash
+git clone <repository-url>
+cd bloch-verse-main
+```
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+2. **Install dependencies**:
+```bash
+npm install
+```
 
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
+3. **Install backend dependencies** (if using backend features):
+```bash
+npm run backend:install
+npm run python:install
+```
 
-4. **Open your browser:**
-   Navigate to `http://localhost:8080` (or the port shown in terminal)
+4. **Start development server**:
+```bash
+npm run dev
+```
 
-### Usage
+5. **Start backend** (in separate terminal):
+```bash
+npm run backend:dev
+```
 
-1. **Build Quantum Circuits:**
-   - Use the Visual Builder tab to drag and drop quantum gates
-   - Configure the number of qubits (1-6)
-   - Select target qubits for gate placement
+6. **Open browser**: Navigate to `http://localhost:8081`
 
-2. **Run Simulations:**
-   - Click "Compute Reduced States" to simulate your circuit
-   - View results in the right panel with detailed quantum analysis
+### Available Scripts
 
-3. **Export Results:**
-   - Download individual Bloch spheres as PNG images
-   - Export complete simulation data as JSON
+```bash
+# Development
+npm run dev              # Start development server
+npm run backend:dev      # Start backend development server
+npm run full:dev         # Start both frontend and backend
 
-## 🧪 Example Circuits
+# Building
+npm run build           # Build for production
+npm run build:dev       # Build for development
+npm run preview         # Preview production build
 
-The application includes several pre-built example circuits:
+# Code Quality
+npm run lint           # Run ESLint
 
-- **Bell State**: Creates maximally entangled two-qubit state
-- **GHZ State (3-qubit)**: Three-qubit Greenberger-Horne-Zeilinger state
-- **Superposition + Phase**: Demonstrates phase gates and superposition
-- **SWAP Test**: Quantum circuit for comparing quantum states
-- **Mixed Rotations**: Various rotation gates and their effects
-- **All Pauli Gates**: Demonstration of Pauli X, Y, Z gates
+# Backend
+npm run backend:install # Install backend dependencies
+npm run backend:start   # Start backend in production mode
+npm run python:install  # Install Python dependencies
+```
 
-## 🛠️ Technology Stack
+## 🌐 How the Code Works
 
-- **Frontend**: React 18 + TypeScript
-- **3D Graphics**: Three.js + React Three Fiber
-- **UI Components**: Radix UI + Tailwind CSS
-- **Animations**: Framer Motion (minimal, clean animations)
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS with custom quantum-themed design
+### Application Flow
 
-## 📊 Quantum Computing Concepts
+1. **Initialization**: App component sets up providers (Theme, Query Client, IBM Quantum)
+2. **Routing**: React Router handles navigation between pages
+3. **State Management**: React Query manages server state and caching
+4. **3D Rendering**: React Three Fiber renders the Bloch sphere and visualizations
 
-This application demonstrates key quantum computing concepts:
+### User Interaction Flow
 
-- **Bloch Sphere Representation**: Visual representation of single-qubit quantum states
-- **Quantum Gates**: Fundamental operations on quantum bits
-- **Entanglement**: Quantum correlation between qubits
-- **Superposition**: Quantum states existing in multiple states simultaneously
-- **Density Matrices**: Mathematical representation of quantum states
-- **Partial Trace**: Method for analyzing individual qubits in multi-qubit systems
+1. **Landing Page**: Introduction and feature showcase
+2. **Authentication**: Optional IBM Quantum account linking
+3. **Workspace**: Main application interface
+   - Circuit Builder: Drag gates to build circuits
+   - Bloch Sphere: Visualize quantum states in 3D
+   - State Analysis: View probabilities and entanglement measures
+   - Step Execution: Watch circuits execute step by step
 
-## 🎯 Use Cases
+### Data Flow
 
-- **Educational**: Learn quantum computing concepts through visualization
-- **Research**: Analyze quantum circuits and their effects
-- **Development**: Prototype and test quantum algorithms
-- **Presentation**: Create high-quality visualizations for papers and talks
+1. **Circuit Definition**: User builds circuit using drag-and-drop interface
+2. **Gate Application**: Each gate is applied to the quantum state matrix
+3. **State Update**: Bloch vector is calculated from the density matrix
+4. **Visualization Update**: 3D sphere updates to show new quantum state
+5. **Analysis Display**: Entanglement and other metrics are calculated and displayed
+
+## 🔍 Key Functions Documentation
+
+### Quantum Gate Application
+```typescript
+applyGate(state: number[][], gate: QuantumGate, numQubits: number): number[][]
+```
+Applies a quantum gate to a quantum state using matrix multiplication.
+
+**Parameters**:
+- `state`: Current quantum state as density matrix
+- `gate`: Gate definition with name, qubits, and parameters
+- `numQubits`: Total number of qubits in the system
+
+**Returns**: New quantum state after gate application
+
+### Bloch Vector Calculation
+```typescript
+calculateBlochVector(densityMatrix: number[][]): { x: number; y: number; z: number }
+```
+Converts a 2x2 density matrix to Bloch sphere coordinates.
+
+**Parameters**:
+- `densityMatrix`: 2x2 density matrix for a single qubit
+
+**Returns**: Bloch vector with x, y, z components
+
+### Circuit Simulation
+```typescript
+simulateCircuit(circuit: QuantumCircuit, initialState?: number[][] | string)
+```
+Simulates the execution of a complete quantum circuit.
+
+**Parameters**:
+- `circuit`: Circuit definition with gates and qubit count
+- `initialState`: Optional initial state (defaults to |0⟩)
+
+**Returns**: Simulation results including state vector, probabilities, and reduced states
+
+## 🔗 Dependencies
+
+### External Libraries
+- **IBM Quantum Runtime**: For executing circuits on real quantum computers
+- **Quantum API Services**: Backend services for quantum computations
+- **Monaco Editor**: For code editing functionality
+
+### Internal Dependencies
+All quantum simulation utilities are built-in and don't require external quantum computing libraries.
+
+## ⚠️ Known Issues & Limitations
+
+### Current Limitations
+- **Complex Numbers**: Uses real matrix approximations for some gates
+- **Noise Simulation**: No quantum noise modeling
+- **Large Circuits**: Performance degrades with very large quantum circuits
+- **Mobile Performance**: 3D graphics may be slow on older mobile devices
+
+### Browser Compatibility
+- **WebGL Required**: Modern browser with WebGL support needed for 3D graphics
+- **Hardware Acceleration**: Best performance with GPU acceleration
+- **Memory Usage**: Large circuits may require significant RAM
+
+## 🚀 Future Improvements
+
+### Planned Enhancements
+- **Complex Number Support**: Full complex number implementation for gates
+- **Noise Modeling**: Add quantum noise and decoherence simulation
+- **Performance Optimization**: Improve rendering performance for large circuits
+- **Additional Gates**: More quantum gates and algorithms
+- **Educational Modules**: More interactive tutorials and examples
+- **Export Features**: Save circuits and states as images or files
+
+### Technical Improvements
+- **Code Splitting**: Reduce bundle size with dynamic imports
+- **Caching**: Implement better state caching for performance
+- **Testing**: Add comprehensive unit and integration tests
+- **Documentation**: Expand API documentation and examples
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+### Development Setup
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+### Code Style
+- Use TypeScript for all new code
+- Follow the existing component structure
+- Add proper error handling
+- Include comments for complex quantum operations
 
 ## 📄 License
 
-This project is open source and available under the [MIT License](LICENSE).
+This project is developed for educational purposes in quantum computing visualization and simulation.
 
 ## 🙏 Acknowledgments
 
-- Built with modern web technologies for optimal performance
-- Inspired by quantum computing education and research needs
-- Designed for accessibility and ease of use
+- **IBM Quantum**: For providing access to real quantum computers
+- **Three.js Community**: For excellent 3D graphics tools
+- **React Community**: For the amazing ecosystem of tools and libraries
+- **Quantum Computing Community**: For advancing this fascinating field
 
 ---
 
-**Ready to explore the quantum realm?** 🚀 Start building quantum circuits and visualizing quantum states with Bloch Verse!
+**Bloch Verse** - Explore the beauty of quantum mechanics through interactive visualization! 🌌⚛️

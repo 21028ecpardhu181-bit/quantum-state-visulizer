@@ -1,0 +1,1 @@
+WhatsApp Image 2025-11-29 at 15.33.58_5178a69d.jpg

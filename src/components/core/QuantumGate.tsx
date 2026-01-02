@@ -4,10 +4,11 @@ import { Grip } from 'lucide-react';
 
 export interface GateProps {
   name: string;
-  type: 'single' | 'double';
+  type: 'single' | 'double' | 'triple';
   color: string;
   symbol: string;
   description: string;
+  parameters?: { [key: string]: number }; // Add optional parameters for gates
 }
 
 export const QUANTUM_GATES: GateProps[] = [
@@ -22,15 +23,30 @@ export const QUANTUM_GATES: GateProps[] = [
   { name: 'S', type: 'single', color: 'bg-pink-500', symbol: 'S', description: 'Phase (S)' },
   { name: 'T', type: 'single', color: 'bg-indigo-500', symbol: 'T', description: 'T Gate' },
   
-  // Rotation Gates
-  { name: 'RX', type: 'single', color: 'bg-orange-500', symbol: 'Rx', description: 'Rotation-X' },
-  { name: 'RY', type: 'single', color: 'bg-teal-500', symbol: 'Ry', description: 'Rotation-Y' },
-  { name: 'RZ', type: 'single', color: 'bg-cyan-500', symbol: 'Rz', description: 'Rotation-Z' },
+  // Rotation Gates with default parameter
+  { name: 'RX', type: 'single', color: 'bg-orange-500', symbol: 'Rx', description: 'Rotation-X', parameters: { angle: Math.PI / 2 } },
+  { name: 'RY', type: 'single', color: 'bg-teal-500', symbol: 'Ry', description: 'Rotation-Y', parameters: { angle: Math.PI / 2 } },
+  { name: 'RZ', type: 'single', color: 'bg-cyan-500', symbol: 'Rz', description: 'Rotation-Z', parameters: { angle: Math.PI / 2 } },
   
   // Two-Qubit Gates
   { name: 'CNOT', type: 'double', color: 'bg-amber-500', symbol: '⊕', description: 'Controlled-X' },
   { name: 'CZ', type: 'double', color: 'bg-emerald-500', symbol: '●Z', description: 'Controlled-Z' },
   { name: 'SWAP', type: 'double', color: 'bg-rose-500', symbol: '⤫', description: 'Swap' },
+  { name: 'CY', type: 'double', color: 'bg-lime-500', symbol: '●Y', description: 'Controlled-Y' },
+  { name: 'CH', type: 'double', color: 'bg-violet-500', symbol: '●H', description: 'Controlled-H' },
+  { name: 'RXX', type: 'double', color: 'bg-slate-500', symbol: 'Rxx', description: 'Rotation-XX', parameters: { angle: Math.PI / 4 } },
+  { name: 'RYY', type: 'double', color: 'bg-stone-500', symbol: 'Ryy', description: 'Rotation-YY', parameters: { angle: Math.PI / 4 } },
+  { name: 'RZZ', type: 'double', color: 'bg-neutral-500', symbol: 'Rzz', description: 'Rotation-ZZ', parameters: { angle: Math.PI / 4 } },
+
+  // Additional Single-Qubit Gates
+  { name: 'SQRTX', type: 'single', color: 'bg-yellow-600', symbol: '√X', description: 'Square Root X' },
+  { name: 'SQRTY', type: 'single', color: 'bg-green-600', symbol: '√Y', description: 'Square Root Y' },
+  { name: 'SQRTZ', type: 'single', color: 'bg-blue-600', symbol: '√Z', description: 'Square Root Z' },
+  { name: 'P', type: 'single', color: 'bg-purple-600', symbol: 'P', description: 'Phase Gate', parameters: { phi: Math.PI / 4 } },
+
+  // Three-Qubit Gates
+  { name: 'CCNOT', type: 'triple', color: 'bg-red-600', symbol: '⊕⊕', description: 'Toffoli (CCNOT)' },
+  { name: 'FREDKIN', type: 'triple', color: 'bg-orange-600', symbol: '⤫●', description: 'Fredkin (CSWAP)' },
 ];
 
 interface QuantumGateBlockProps {
@@ -46,18 +62,22 @@ export const QuantumGateBlock: React.FC<QuantumGateBlockProps> = ({
 }) => {
   return (
     <div
-      className={`${className} cursor-grab active:cursor-grabbing`}
+      className={`${className} cursor-grab active:cursor-grabbing select-none`}
     >
       <div className={`
         relative p-3 rounded-lg border-2 border-primary/20 
-        bg-card/50 backdrop-blur-sm hover:border-primary/40
-        transition-all duration-200 group
+        bg-card/50 backdrop-blur-sm hover:border-primary/40 hover:shadow-lg hover:scale-105
+        transition-all duration-200 group hover:bg-card/70
       `}
         draggable
         onDragStart={(e) => {
-          try { e.dataTransfer.setData('application/x-quantum-gate', gate.name); } catch {}
+          try { e.dataTransfer.setData('application/x-quantum-gate', gate.name); } catch { void 0; }
           e.dataTransfer.effectAllowed = 'copy';
           onDragStart?.(gate);
+        }}
+        onDragEnd={() => {
+          // Clear any drag state when drag ends
+          document.body.style.cursor = '';
         }}
       >
         {/* Drag handle */}
@@ -84,7 +104,10 @@ export const QuantumGateBlock: React.FC<QuantumGateBlockProps> = ({
             <div className="text-sm font-semibold text-primary">{gate.name}</div>
             <div className="text-xs text-muted-foreground">{gate.description}</div>
             <div className="text-xs text-accent mt-1">
-              {gate.type === 'single' ? '1-qubit' : '2-qubit'}
+              {gate.type === 'single' ? '1-qubit' : gate.type === 'double' ? '2-qubit' : '3-qubit'}
+            </div>
+            <div className="text-xs text-muted-foreground mt-1 opacity-75">
+              Drag to canvas
             </div>
           </div>
         </div>
